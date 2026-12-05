@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>StudyTrack</title>
+<style>
+:root{--bg:#fff;--card:#fff;--t:#1b2540;--m:#5d6785;--n:#12285a;--b:#2f6fed;--ln:#e3e8f3;--ok:#12805c;--no:#c0392b;--w:#c98a0a;--inp:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui,sans-serif}
+header{background:var(--n);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none;margin-right:12px;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat b{display:block;font-size:26px;color:var(--b)}
+input,select,textarea{font:inherit;color:var(--t);background:var(--inp);padding:10px;border-radius:8px;border:1px solid var(--ln);width:100%;margin:4px 0 10px}
+button,.btn{font:inherit;background:var(--b);color:var(--bt,#fff);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.s{background:transparent;color:var(--b);border:1px solid var(--b)}button.g{background:var(--ok)}button.d{background:var(--no)}
+.tag{padding:2px 8px;border-radius:99px;font-size:13px;color:#fff}.pending{background:var(--w)}.verified{background:var(--ok)}.rejected{background:var(--no)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--ln)}.wrap{overflow-x:auto}
+.bar{height:10px;background:var(--ln);border-radius:9px}.bar i{display:block;height:100%;background:var(--b);border-radius:9px}
+small,.muted{color:var(--m)}
+header{background:var(--hc);color:var(--nt)}header a{color:var(--nt)}header>b{color:var(--nt);font-size:22px}.card{border:1px solid var(--ln)}img.art{display:block;width:100%;object-fit:cover}
+#hb{display:none;background:none;color:var(--nt);font-size:24px;padding:4px 10px}
+@media(max-width:640px){#hb{display:block}#nav{display:none;width:100%;order:3}#nav.open{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center;padding:8px 0 24px}
+.pill{display:inline-block;background:#2f6fed22;color:var(--b);padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 12px}.hero h1 span{color:var(--b)}
+.art{aspect-ratio:1/1;border-radius:60% 40% 50% 50%/50% 50% 50% 50%;background:linear-gradient(135deg,#cfe1ff,#7fa8f0);display:grid;place-items:center;font-size:clamp(64px,14vw,110px)}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.art{aspect-ratio:auto;height:170px}}
+.big{padding:12px 20px;margin:0 8px 8px 0}
+.sec{text-align:center;margin:28px 0 12px}.sec small{letter-spacing:2px;font-weight:700;color:var(--b)}.sec h2{margin:4px 0}
+.feat{text-align:center}.ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;margin:0 auto 8px}
+.quote{background:var(--hc);color:var(--nt);border-radius:16px;padding:22px;text-align:center;margin:22px 0;font-style:italic}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--b);color:#fff;font-size:26px;font-weight:700;flex:none}img.av{display:block}
+.pw{position:relative}.pw input{padding-right:48px}.eye{position:absolute;right:2px;top:5px;background:none;color:var(--m);padding:8px 10px;font-size:18px}
+.btn.s{background:transparent;color:var(--b);border:1px solid var(--b)}
+#bn{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--hc);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+#bn a{color:var(--nt);opacity:.75;text-decoration:none;font-size:11px;text-align:center;flex:1;display:flex;flex-direction:column;gap:2px;padding:4px 0;border-radius:8px}
+#bn a span{font-size:20px}#bn a.on{opacity:1;background:#8884;font-weight:700}
+main{padding-bottom:96px}
+html{color-scheme:only light}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.bob{animation:none}}
+.hlogo{width:100%;height:auto;display:block;object-fit:contain}
+:root{--hc:#12285a;--nt:#fff}
+.mback{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:50;padding:16px}
+.mbox{background:var(--card);border-radius:16px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:18px;position:relative;box-shadow:0 10px 40px #0004}
+.mx{position:absolute;top:8px;right:8px;background:var(--ln);color:var(--t);padding:6px 12px;border-radius:99px;font-size:16px}
+.av.sm{width:32px;height:32px;font-size:14px}
+.lnk{background:none;color:var(--b);padding:0;font-weight:600;text-align:left;text-decoration:underline}
+.rules{background:#ffc10733;border:1px solid #ffc10788;border-radius:16px;padding:18px 20px;margin:22px 0}.rules h2{margin:0 0 4px}.rules ol{padding-left:22px;margin:12px 0 0}.rules li{margin-bottom:12px;line-height:1.55}.rules li b{color:var(--n)}
+</style></head>
+<body>
+<header><b>📘 StudyTrack</b><button id="hb" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button><nav id="nav"></nav></header>
+<main id="app"></main>
+<nav id="bn"></nav>
+<div id="md"></div>
+<div id="zm"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>window.addEventListener('error',function(e){var a=document.getElementById('app');if(a)a.innerHTML='<div style="padding:16px;background:#fee;border:1px solid #c0392b;border-radius:10px;color:#900;font-family:monospace;font-size:13px;word-break:break-word"><b>Terjadi error:</b><br>'+String(e.message).replace(/</g,'&lt;')+'<br>baris '+e.lineno+', kolom '+e.colno+'</div>'});</script>
+<script>
+// LOGO BERANDA: hanya bisa diganti lewat kode. Letakkan berkas gambar satu folder dengan berkas ini, lalu ganti nama berkasnya di sini.
+const HERO_URL='logo-sman1-kutawaringin.png';
+// FOTO PENGEMBANG: taruh berkas di folder yang sama dengan berkas ini, lalu tulis nama berkasnya di bawah.
+// Boleh .jpg / .png (foto diam) atau .gif (bergerak). Saran untuk GIF: maksimal sekitar 6 detik dan di bawah 1 MB.
+// Dikosongkan = tampil huruf pertama nama.
+const TIM_FOTO={'ARINA MANASIKANA':'','FAIQ FAHREZI TSAQIF SYARIFUDIN':'','JESICCA':'','DEVI AYU SUNDARI':''};
+// ===== SUPABASE =====
+const SB_URL='https://uclfzwfirjyskegisydm.supabase.co',SB_KEY='sb_publishable_-mW-IWTaUTaFtDJNPlfKrg_aTjfBADJ';
+const EMAIL_DOMAIN='gmail.com'; // email palsu untuk login (tidak ada email yang dikirim). Ganti kalau Supabase menolak.
+const BUCKET='studytrack';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let S={p:[],l:[],c:[],cur:null};
+const save=()=>true;
+const fail=e=>alert('Terjadi kesalahan: '+((e&&e.message)||e));
+const emailOf=async n=>'studytrack+'+(await sha(n)).slice(0,16)+'@'+EMAIL_DOMAIN;
+async function pageAll(build){let out=[],from=0;for(;;){const{data,error}=await build().range(from,from+999);if(error)throw error;out=out.concat(data);if(data.length<1000)return out;from+=1000}}
+let lastLoad=0,loading=null;
+function refresh(force){
+  if(!force&&Date.now()-lastLoad<8000)return Promise.resolve();
+  if(loading)return loading;
+  loading=(async()=>{
+    const[pr,ld,lg,cm]=await Promise.all([
+      pageAll(()=>sb.from('profiles').select('*').order('created_at')),
+      pageAll(()=>sb.from('log_days').select('*').order('id')),
+      S.cur?pageAll(()=>sb.from('logs').select('*').order('id')):Promise.resolve([]),
+      sb.from('comments').select('*').order('id',{ascending:false}).limit(50).then(r=>{if(r.error)throw r.error;return r.data})
+    ]);
+    S.p=pr.map(r=>({id:r.id,name:r.name,kelas:r.kelas,gender:r.gender,bio:r.bio||'',pp:r.pp||'',ok:r.ok,osis:r.is_osis,hide:r.hide,ui:r.ui||{},created:Date.parse(r.created_at)}));
+    const full=new Map(lg.map(r=>[r.id,r]));
+    S.l=ld.map(r=>{const f=full.get(r.id);return f?{t:f.id,pid:f.pid,d:f.d,st:f.st,subject:f.subject,topic:f.topic,note:f.note,img:f.img,reason:f.reason||'',appeal:f.appeal,full:1}:{t:r.id,pid:r.pid,d:r.d,st:r.st}});
+    const by=Object.fromEntries(S.p.map(p=>[p.id,p]));
+    S.c=cm.map(r=>{const p=by[r.pid]||{name:'?',kelas:'?'};return{t:r.id,ts:Date.parse(r.created_at),pid:r.pid,name:p.name,kelas:p.kelas,osis:!!p.osis,txt:r.txt}});
+    lastLoad=Date.now();
+  })().finally(()=>{loading=null});
+  return loading;
+}
+async function upImg(dataUrl,uid,kind){
+  const blob=await(await fetch(dataUrl)).blob(),path=`${uid}/${kind}-${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const{error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;
+  return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+const imgPath=u=>{const k='/'+BUCKET+'/',i=String(u||'').indexOf(k);return i>0?decodeURIComponent(String(u).slice(i+k.length)):null};
+const rmImg=async u=>{try{const p=imgPath(u);if(p)await sb.storage.from(BUCKET).remove([p])}catch(e){}};
+async function logout(){try{await sb.auth.signOut()}catch(e){}S.cur=null;S.l=S.l.map(l=>l.full?{t:l.t,pid:l.pid,d:l.d,st:l.st}:l);applyUI();location.hash='#/';route()}
+
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Jakarta'});
+const diff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const me=()=>S.p.find(x=>x.id===S.cur);
+const tier=n=>n>=45?'Gold Learner':n>=15?'Silver Learner':n>=1?'Bronze Learner':'Belum bertingkat';
+const ICON={'Bronze Learner':'🥉','Silver Learner':'🥈','Gold Learner':'🥇'};
+const badge=n=>(ICON[tier(n)]||'🌱')+' '+tier(n);
+const card=h=>`<div class="card">${h}</div>`;
+function stats(pid,all){
+  const ds=[...new Set(S.l.filter(x=>x.pid===pid&&(all?x.st!=='rejected':x.st==='verified')).map(x=>x.d))].sort();
+  let run=0,longest=0,prev=null;
+  for(const d of ds){run=prev&&diff(prev,d)===1?run+1:1;longest=Math.max(longest,run);prev=d}
+  const cur=ds.length&&diff(ds[ds.length-1],today())<=1?run:0;
+  return{n:ds.length,cur,longest,ds};
+}
+const monthDays=pid=>new Set(S.l.filter(x=>x.pid===pid&&x.st!=='rejected'&&x.d.slice(0,7)===today().slice(0,7)).map(x=>x.d)).size;
+
+function nav(){
+  $('nav').classList.remove('open');$('md').innerHTML='';$('zm').innerHTML='';applyUI();
+  const h=(location.hash||'#/').slice(1).replace(/^\//,''),L=[['','#/','🏠','Beranda'],['dash','#dash','📊','Dashboard'],['log','#log','📝','Catatan'],['lb','#lb','🏆','Leaderboard']];
+  if(me()&&isOsis(me()))L.push(['osis','#osis','🛡️','OSIS']);
+  $('bn').innerHTML=L.map(([k,hr,i,t])=>`<a href="${hr}"${h===k?' class="on"':''}><span>${i}</span>${t}</a>`).join('');
+  $('nav').innerHTML=(me()?`<a href="#profil">Profil</a><a href="#pengaturan">Pengaturan Akun</a>`:'')+`<a href="#tim">Profil Pengembang</a>`;
+}
+async function route(){
+  try{await refresh()}catch(e){app.innerHTML=card('<h2>Gagal memuat data</h2><p class="muted">'+esc(e.message||e)+'</p><button onclick="refresh(true).then(route)">Coba lagi</button>');return}
+  nav();const r=(location.hash||'#/').slice(1).replace(/^\//,'');
+  if(['dash','log','profil','pengaturan'].includes(r)&&!me()){location.hash='#/';return}
+  ({'':home,daftar,dash,log:logPage,profil,pengaturan,lb,osis,tim}[r]||home)();
+}
+addEventListener('hashchange',route);
+
+function home(){
+  const list=S.p.map(p=>`<button class="s" onclick="pick('${p.id}')" style="margin:0 8px 8px 0">${esc(p.name)} (${esc(p.kelas)})</button>`).join('');
+  const F=[['📝','#2f6fed','Catat Aktivitas Belajar','Isi catatan belajar harian dengan materi dan catatan singkat.'],['🏅','#6a4fc7','Tingkatan Pencapaian','Raih Bronze, Silver, atau Gold Learner sesuai usahamu.'],['👑','#e8a317','Leaderboard TOP 15','Lihat peringkat terbaik dalam dua kategori menarik.'],['🛡️','#1f9d8a','Validasi oleh OSIS','Setiap catatan belajar akan diperiksa untuk memastikan keabsahannya.'],['📊','#3b82d6','Lihat Perkembanganmu','Pantau riwayat belajar, streak, dan pencapaian dalam satu tempat.'],['🎁','#e0457b','Dapatkan Apresiasi','Raih penghargaan untuk setiap usaha dan konsistensimu.']];
+  const T=[['🥉','Bronze Learner','1–14 hari belajar tervalidasi'],['🥈','Silver Learner','15–44 hari belajar tervalidasi'],['🥇','Gold Learner','45 hari atau lebih']];
+  const go=me()?`location.hash='#dash'`:`location.hash='#daftar'`;
+  app.innerHTML=`<section class="hero"><div><div style="font-weight:700;color:var(--n);margin-bottom:8px">🏫 SMAN 1 Kutawaringin</div><span class="pill">Platform Belajar Mandiri untuk Siswa SMA</span>
+<h1>Track Your Learning, <span>Celebrate</span> Your Progress.</h1>
+<p class="muted">StudyTrack adalah platform pencatatan aktivitas belajar mandiri siswa di rumah yang bertujuan membangun kebiasaan belajar, meningkatkan motivasi akademik, dan memberikan apresiasi kepada siswa yang konsisten belajar.</p>
+<button class="big" onclick="${go}">${me()?'Buka Dashboard':'Mulai Sekarang'} →</button><button class="s big" onclick="$('fitur').scrollIntoView({behavior:'smooth'})">Pelajari Lebih Lanjut</button></div>
+${HERO_URL?`<img class="hlogo" src="${esc(HERO_URL)}" alt="Logo SMAN 1 Kutawaringin" onerror="this.style.display='none'">`:''}</section>
+<div class="sec" id="fitur"><small>FITUR UTAMA</small><h2>Mengapa Memilih StudyTrack?</h2><p class="muted">Kami menyediakan berbagai fitur untuk mendukung perjalanan belajarmu.</p></div>
+<div class="grid">${F.map(([i,c,t,d])=>`<div class="card feat"><div class="ic" style="background:${c}">${i}</div><b>${t}</b><p class="muted" style="margin:6px 0 0;font-size:14px">${d}</p></div>`).join('')}</div>
+<div class="quote">“Bukan tentang siapa yang paling pintar, tapi tentang siapa yang terus berusaha untuk lebih baik.”</div>
+<div class="sec"><small>TINGKATAN LEARNER</small><h2>Raih Tingkatanmu</h2></div>
+<div class="grid">${T.map(([i,t,d])=>`<div class="card feat"><div style="font-size:38px">${i}</div><b>${t}</b><p class="muted" style="margin:6px 0 0;font-size:14px">${d}</p></div>`).join('')}</div>
+<div class="rules"><h2>📜 Peraturan StudyTrack</h2><p class="muted" style="margin:0">Demi kenyamanan bersama, harap patuhi aturan berikut.</p>
+<ol><li><b>Khusus siswa/siswi SMAN 1 Kutawaringin.</b> Pengguna wajib berstatus siswa atau siswi SMAN 1 Kutawaringin. Akun di luar itu dapat ditolak oleh OSIS.</li>
+<li><b>Isi catatan dengan jujur.</b> Tuliskan hanya kegiatan belajar yang benar-benar kamu lakukan, berdasarkan fakta, lengkap dengan foto bukti yang asli.</li>
+<li><b>Tidak iseng.</b> Jangan mengirim catatan asal-asalan, palsu, atau tidak relevan. Catatan seperti itu akan ditolak dan dapat dihapus oleh OSIS.</li>
+<li><b>Bersaing secara sehat.</b> Leaderboard dibuat untuk saling memotivasi, bukan untuk saling menjatuhkan. Hargai usaha setiap teman.</li>
+<li><b>Mengisi StudyTrack bersifat opsional.</b> Tidak ada paksaan, tetapi sangat disarankan agar kebiasaan belajarmu terbentuk dan perkembanganmu terpantau.</li></ol></div>
+<div class="sec" id="mulai"><small>MULAI</small><h2>${me()?'Halo, '+esc(me().name)+'!':'Buat Akun Siswa'}</h2></div>`+
+  (me()?card(`<a class="btn" href="#dash">Buka Dashboard</a>`):card(`<p>Belum punya akun? Buat akun dulu untuk mulai mencatat belajar.</p><a class="btn" href="#daftar">Buat Akun Siswa</a>`)+card(`<h3>Sudah punya akun? Masuk</h3>${loginCard(false)}`));
+  bindLogin(false);
+}
+function daftar(){
+  app.innerHTML=card(`<h2>Buat Akun Siswa</h2><p class="muted">Isi datamu. Akun diperiksa OSIS sebelum aktif.</p>
+<form id="rf"><div style="text-align:center"><div id="pv" class="av" style="margin:0 auto 8px">?</div><label class="btn s" style="cursor:pointer">📷 Pasang foto profil<input type="file" name="pp" accept="image/png,image/jpeg,image/webp" hidden onchange="prevPP(this)"></label></div><br>
+<label>Nama (gunakan nama lengkap)<input name="name" placeholder="NAMA LENGKAP (HURUF KAPITAL)" required maxlength="60" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase().replace(/[0-9]/g,'')" autocomplete="name"></label>
+<label>Kelas<select name="kelas" required><option value="">Pilih kelas</option>${KELAS.map(k=>`<option>${k}</option>`).join('')}</select></label>
+<label>Jenis kelamin<select name="gender" required><option value="">Pilih</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></label>
+<label>Password${pwField('pw','new-password',6)}</label>
+<p class="muted">Nama dan kelasmu akan tampil di leaderboard.</p>
+<button>Buat Akun</button><p id="rm" style="color:var(--no)"></p></form>
+<p class="muted">Sudah punya akun? <a href="#/">Masuk di beranda</a></p>`);
+  if($('rf'))$('rf').onsubmit=async e=>{e.preventDefault();const fm=e.target,f=new FormData(fm),name=f.get('name').trim().replace(/\s+/g,' '),rm=$('rm'),btn=fm.querySelector('button:not([type])');
+    rm.style.color='var(--no)';rm.textContent='';
+    if(!/^[A-Z][A-Z.'\- ]*$/.test(name)){rm.textContent='Nama harus huruf kapital semua dan tanpa angka.';return}
+    const isO=OSIS_OK.includes(name),tester=(me()&&isOsis(me()))||isO;
+    if(!tester&&localStorage.getItem('st_dev')){rm.textContent='Perangkat ini sudah punya satu akun siswa. Hapus akun lama dulu (Profil > Hapus Akun) kalau ingin membuat akun baru.';return}
+    btn.disabled=true;rm.style.color='var(--m)';rm.textContent='Membuat akun…';
+    try{
+      await refresh(true);
+      if(S.p.some(p=>p.name===name))throw new Error('Nama ini sudah terdaftar. Silakan masuk di bawah.');
+      const ppv=await ppOf(f.get('pp'),1);
+      const{data,error}=await sb.auth.signUp({email:await emailOf(name),password:f.get('pw'),options:{data:{name,kelas:f.get('kelas').trim(),gender:f.get('gender')}}});
+      if(error)throw error;
+      if(!data.session)throw new Error('Supabase masih meminta konfirmasi email. Matikan "Confirm email" di Authentication > Sign In / Providers > Email.');
+      const uid=data.user.id;
+      if(ppv){try{const url=await upImg(ppv,uid,'pp');await sb.from('profiles').update({pp:url}).eq('id',uid)}catch(x){}}
+      await sb.auth.signOut();S.cur=null;
+      if(!tester)localStorage.setItem('st_dev',name);
+      await refresh(true);
+      app.innerHTML=card(`<h2>Pendaftaran berhasil</h2><p>${isO?'Akun pengurus OSIS langsung aktif. Silakan masuk.':'Akunmu menunggu persetujuan OSIS. Silakan masuk setelah disetujui.'}</p><button onclick="location.hash='#/'">Kembali ke beranda</button>`);
+    }catch(x){const m=x.message||String(x);rm.style.color='var(--no)';rm.textContent=/already registered/i.test(m)?'Nama ini sudah terdaftar. Silakan masuk di bawah.':/Database error/i.test(m)?'Gagal menyimpan akun. Pastikan nama belum terdaftar dan SQL Supabase sudah dijalankan.':m;btn.disabled=false}};
+  bindLogin(false);
+}
+
+function dash(){
+  const p=me(),s=stats(p.id),logs=S.l.filter(x=>x.pid===p.id).sort((a,b)=>b.t-a.t);
+  const next=s.n>=45?null:s.n>=15?['Gold Learner',45]:s.n>=1?['Silver Learner',15]:['Bronze Learner',1];
+  const bulan=logs.filter(x=>x.d.slice(0,7)===today().slice(0,7)).length;
+  app.innerHTML=card(`<h2>Halo, ${esc(p.name)}!</h2><p>Tingkatan: <b>${badge(s.n)}</b></p><a class="btn" href="#log">Catatan Belajar Hari Ini</a>`)+
+  `<div class="grid">${[['Hari belajar tervalidasi',s.n],['Current streak',s.cur],['Longest streak',s.longest],['Catatan bulan ini',bulan]].map(([a,b])=>`<div class="card stat"><b>${b}</b>${a}</div>`).join('')}</div>`+
+  card(next?`<p>Menuju <b>${next[0]}</b>: ${s.n}/${next[1]} hari</p><div class="bar"><i style="width:${Math.min(100,s.n/next[1]*100)}%"></i></div>`:'<p>🎉 Kamu sudah di tingkatan tertinggi!</p>')+
+  card(`<h3>Riwayat Belajar</h3><div class="wrap"><table><tr><th>Tanggal<th>Materi<th>Status</tr>${logs.map(l=>`<tr><td>${l.d}<td><b>${esc(l.subject)}</b>: ${esc(l.topic)}<br><small>${esc(l.note)}</small>${im(l)}<td><span class="tag ${l.st}">${l.st}</span>${delBtn(l)}${l.st==='rejected'?`<br><small>Alasan: ${esc(l.reason)}</small><br><button class="s" onclick="appeal(${l.t})">Minta tinjau ulang</button>`:''}${l.appeal&&l.st==='pending'?'<br><small>Menunggu tinjau ulang</small>':''}</tr>`).join('')||'<tr><td colspan="3" class="muted">Belum ada catatan belajar. Mulai catat belajarmu hari ini!</tr>'}</table></div>`)+
+  card(`<button class="s" onclick="logout()">Ganti profil</button>`);
+}
+
+async function appeal(t){try{const{error}=await sb.rpc('appeal_log',{lid:t});if(error)throw error;await refresh(true);dash()}catch(e){fail(e)}}
+
+function logPage(){
+  if(S.l.some(l=>l.pid===S.cur&&l.d===today())){app.innerHTML=card('<h2>Catatan belajar hari ini sudah diisi ✅</h2><p>Catatan belajar hanya bisa diisi sekali sehari. Kembali lagi besok!</p><a class="btn" href="#dash">Ke Dashboard</a>');return}
+  app.innerHTML=card(`<h2>Catatan Belajar Hari Ini</h2><div style="background:#ffc10733;border:1px solid #ffc10788;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0 12px">📌 <b>Pengingat:</b> isi catatan dan foto dari kegiatan belajarmu <b>di rumah</b>, bukan yang dilakukan di sekolah.<br>🎓 Isi hanya kegiatan belajar <b>akademik</b>, yaitu mata pelajaran atau materi pelajaran.</div><form id="f">
+<label>Mata pelajaran / bidang<input name="subject" required maxlength="80" placeholder="Matematika"></label>
+<label>Materi yang dipelajari<input name="topic" required maxlength="200" placeholder="Eksponen"></label>
+<label>Catatan singkat<textarea name="note" required rows="4" minlength="5" maxlength="500" placeholder="Apa yang kamu pahami hari ini?"></textarea></label>
+<label>Foto bukti belajar (wajib)<input type="file" name="photo" accept="image/*" required><small class="muted">Ukuran berapa pun boleh. Foto otomatis dikecilkan.</small></label>
+<button>Simpan</button></form><p class="muted">Tanggal otomatis hari ini (${today()}). Catatan belajar hanya bisa diisi sekali sehari.</p>`);
+  $('f').onsubmit=async e=>{e.preventDefault();const fm=e.target,f=new FormData(fm),ph=f.get('photo'),btn=fm.querySelector('button:not([type])');
+    if(S.l.some(l=>l.pid===S.cur&&l.d===today()))return alert('Catatan belajar hari ini sudah diisi.');
+    const img=ph&&ph.size?await shrinkTo(ph).catch(()=>null):null;
+    if(!img)return alert('Foto bukti belajar wajib dilampirkan.');
+    btn.disabled=true;btn.textContent='Menyimpan…';
+    try{const url=await upImg(img,S.cur,'log');
+      const{error}=await sb.from('logs').insert({pid:S.cur,d:today(),subject:f.get('subject').trim(),topic:f.get('topic').trim(),note:f.get('note').trim(),img:url});
+      if(error){await rmImg(url);throw error}
+      await refresh(true);location.hash='#dash';route()
+    }catch(x){fail(x);btn.disabled=false;btn.textContent='Simpan'}};
+}
+
+const LBF={k:id=>stats(id,1).cur,a:monthDays};
+const lbTop=f=>rank(S.p.filter(p=>p.ok!==false).map(p=>({p,v:f(p.id)})));
+const short=n=>String(n).split(' ').slice(0,2).join(' ');
+function rank(rows){let r=0,last=null;return rows.sort((a,b)=>b.v-a.v).map((x,i)=>{if(x.v!==last){r=i+1;last=x.v}return{...x,r}}).slice(0,15)}
+function lb(){
+  const mk=f=>rank(S.p.filter(p=>p.ok!==false).map(p=>({p,v:f(p.id)})));
+  const tbl=(rows,h)=>rows.length?`<div class="wrap"><table><tr><th>#<th>Nama<th>Kelas<th>${h}<th>Tingkatan</tr>${rows.map(x=>`<tr><td>${x.r}<td><div style="display:flex;align-items:center;gap:8px">${av(x.p,'sm')}<button class="lnk" onclick="showP('${x.p.id}')">${esc(short(x.p.name))}</button></div><td>${esc(x.p.kelas)}<td>${x.v}<td>${badge(stats(x.p.id).n)}</tr>`).join('')}</table></div>`:'<p class="muted">Belum ada siswa yang terdaftar.</p>';
+  const bln=new Date().toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  app.innerHTML=card(`<h2>Consistency Leaderboard</h2><p class="muted">TOP 15 streak hari mengisi catatan belajar yang sedang berjalan (catatan yang ditolak tidak dihitung). Ketuk nama untuk melihat profil.</p>${tbl(mk(id=>stats(id,1).cur),'Streak (hari)')}`)+
+  card(`<h2>Most Active Learner</h2><p class="muted">TOP 15 hari paling aktif mengisi catatan belajar, ${bln} (catatan yang ditolak tidak dihitung)</p>${tbl(mk(monthDays),'Hari aktif')}`)+cmtCard()+searchCard();bindCmt();
+}
+
+let fst='pending';
+const OSIS_OK=['ARINA MANASIKANA','FAIQ FAHREZI TSAQIF SYARIFUDIN','JESICCA','DEVI AYU SUNDARI'];
+const isOsis=p=>!!p.osis;
+const delBtn=l=>(l.pid===S.cur&&l.d===today())||(me()&&isOsis(me()))?`<br><button class="d" style="padding:4px 10px;margin-top:6px" onclick="delLog(${l.t})">Hapus</button>`:'';
+async function delLog(t){const l=S.l.find(x=>x.t===t);if(!l||(!(me()&&isOsis(me()))&&(l.pid!==S.cur||l.d!==today())))return alert('Hanya catatan belajar hari ini yang bisa dihapus.');if(!confirm('Hapus catatan belajar ini?'))return;
+  try{const{error}=await sb.from('logs').delete().eq('id',t);if(error)throw error;rmImg(l.img);await refresh(true);route()}catch(e){fail(e)}}
+const cmtList=()=>{const c=(S.c||[]).slice().sort((a,b)=>b.t-a.t).slice(0,50),adm=me()&&isOsis(me());
+  return c.map(x=>`<div style="border-top:1px solid var(--ln);padding:8px 0"><b>${esc(short(x.name))}</b>${x.osis?' <span class="tag verified">OSIS</span>':''} <small>${esc(x.kelas)} · ${new Date(x.ts).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})}</small>${(adm||x.pid===S.cur)?` <button class="d" style="padding:2px 8px;font-size:12px" onclick="delCmt(${x.t})">Hapus</button>`:''}<br>${esc(x.txt)}</div>`).join('')||'<p class="muted">Belum ada komentar. Jadilah yang pertama!</p>'};
+const cmtCard=()=>`<div class="card"><h3>💬 Komentar</h3><div style="background:#ffc10733;border:1px solid #ffc10788;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0 12px">🙏 Gunakan bahasa yang <b>sopan</b>. Dilarang menghina, mengejek, atau berkata kasar. Komentar yang tidak pantas akan dihapus OSIS.</div><form id="cf"><textarea name="txt" rows="2" maxlength="200" required placeholder="Tulis komentar yang sopan..."></textarea><button>Kirim</button><p id="cm" style="color:var(--no)"></p></form><div id="cl">${cmtList()}</div></div>`;
+let lastC=0;
+function bindCmt(){const f=$('cf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const p=me(),cm=$('cm');if(!p)return cm.textContent='Masuk dulu untuk berkomentar.';const txt=new FormData(f).get('txt').trim();
+  if(!txt)return;if(Date.now()-lastC<10000)return cm.textContent='Tunggu sebentar sebelum mengirim komentar lagi.';
+  try{const{error}=await sb.from('comments').insert({pid:p.id,txt});if(error)throw error;lastC=Date.now();f.reset();cm.textContent='';await refresh(true);$('cl').innerHTML=cmtList()}catch(x){cm.textContent='Gagal mengirim: '+(x.message||x)}}}
+async function delCmt(t){const c=(S.c||[]).find(x=>x.t===t);if(!c||!(c.pid===S.cur||(me()&&isOsis(me()))))return;if(!confirm('Hapus komentar ini?'))return;try{const{error}=await sb.from('comments').delete().eq('id',t);if(error)throw error;await refresh(true);$('cl').innerHTML=cmtList()}catch(e){fail(e)}}
+const searchCard=()=>card(`<h3>🔍 Cari Pengguna</h3><input type="search" placeholder="Ketik nama (minimal 3 huruf)..." oninput="uSearch(this.value)"><div id="sr"><p class="muted">Hasil pencarian akan muncul di sini.</p></div>`);
+function uSearch(v){
+  const q=v.trim().toLowerCase(),el=$('sr');
+  if(q.length<3){el.innerHTML='<p class="muted">Ketik minimal 3 huruf untuk mencari.</p>';return}
+  const r=S.p.filter(p=>p.ok!==false&&p.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,10);
+  el.innerHTML=r.length?`<div class="wrap"><table><tr><th>Nama<th>Kelas<th>Tingkatan</tr>${r.map(p=>`<tr><td><div style="display:flex;align-items:center;gap:8px">${av(p,'sm')}<button class="lnk" onclick="showP('${p.id}',1)">${esc(short(p.name))}</button></div><td>${esc(p.kelas)}<td>${badge(stats(p.id).n)}</tr>`).join('')}</table></div>`:'<p class="muted">Tidak ada pengguna yang cocok.</p>';
+}
+async function setShare(v){const p=me();try{const{error}=await sb.from('profiles').update({hide:v}).eq('id',p.id);if(error)throw error;p.hide=v;$('shs').textContent=v?'DISEMBUNYIKAN':'TERLIHAT';await refresh(true)}catch(e){fail(e);route()}}
+function pengaturan(){
+  const p=me();
+  app.innerHTML=card(`<h2>⚙️ Pengaturan Akun</h2><p class="muted">${esc(p.name)} · Kelas ${esc(p.kelas)}</p>`)+
+  card(`<h3>🔒 Privasi Catatan Belajar</h3><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" style="width:auto;margin-top:6px" ${p.hide?'checked':''} onchange="setShare(this.checked)"><span>Sembunyikan catatan belajarku dari siswa lain.<br><small class="muted">Bawaannya catatan belajarmu terlihat saat profilmu dibuka siswa lain. Centang untuk menyembunyikannya. OSIS tetap dapat melihatnya. Status sekarang: <b id="shs">${p.hide?'DISEMBUNYIKAN':'TERLIHAT'}</b></small></span></label>`)+
+  uiCard(p)+
+  card(`<h3>🔑 Ganti Password</h3><form id="pf"><label>Password lama${pwField('old','current-password',1)}</label><label>Password baru${pwField('pw','new-password',6)}</label><button>Simpan Password</button><p id="pm"></p></form>`)+
+  card(`<h3>Akun</h3><button class="s" onclick="logout()">Keluar</button> <button class="d" onclick="delMe()">Hapus Akun</button>`);
+  $('pf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),m=$('pm');m.style.color='var(--m)';m.textContent='Memproses…';
+    try{const{error:e1}=await sb.auth.signInWithPassword({email:await emailOf(p.name),password:f.get('old')});
+      if(e1){m.style.color='var(--no)';m.textContent='Password lama salah.';return}
+      const{error}=await sb.auth.updateUser({password:f.get('pw')});if(error)throw error;
+      e.target.reset();m.style.color='var(--ok)';m.textContent='Password berhasil diganti.'
+    }catch(x){m.style.color='var(--no)';m.textContent=x.message||String(x)}};
+}
+const COLORS=[['Biru tua','#12285a'],['Biru','#2f6fed'],['Teal','#1f9d8a'],['Hijau','#12805c'],['Ungu','#6a4fc7'],['Pink','#e0457b'],['Merah','#c0392b'],['Kuning','#e8a317'],['Hitam','#1b2540']];
+const BGS=[['Putih','#ffffff'],['Biru muda','#eef4ff'],['Krem','#fff8e8'],['Pink muda','#fff0f5'],['Hijau muda','#eefaf3'],['Abu muda','#f1f3f7'],['Biru malam','#0f1730'],['Hitam','#111111']];
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const mix=(h,w,a)=>{const n=parseInt(h.slice(1),16);return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(w-v)*a).toString(16).padStart(2,'0')).join('')};
+function applyUI(){
+  const u=(me()||{}).ui||{},d=document.documentElement,st=d.style,hc=u.hc||u.color||'#12285a';
+  d.dataset.theme='light';
+  st.setProperty('--hc',hc);st.setProperty('--nt',lum(hc)>.65?'#12285a':'#fff');
+  if(u.ac){st.setProperty('--b',u.ac);st.setProperty('--bt',lum(u.ac)>.65?'#1b2540':'#fff')}else{st.removeProperty('--b');st.removeProperty('--bt')}
+  const V=['--bg','--card','--t','--m','--ln','--inp','--n'];
+  if(u.bg){const dk=lum(u.bg)<.5;
+    [u.bg,dk?mix(u.bg,255,.1):(lum(u.bg)>.97?'#ffffff':mix(u.bg,255,.6)),dk?'#e7ecfb':'#1b2540',dk?'#aab4d4':'#5d6785',dk?mix(u.bg,255,.2):mix(u.bg,0,.12),dk?mix(u.bg,0,.25):'#ffffff',dk?'#9db8ff':'#12285a'].forEach((v,i)=>st.setProperty(V[i],v));
+  }else V.forEach(v=>st.removeProperty(v));
+  const mt=document.querySelector('meta[name="color-scheme"]');if(mt)mt.content=(u.bg&&lum(u.bg)<.5)?'dark':'only light';
+}
+async function saveUI(){const p=me();try{const{error}=await sb.from('profiles').update({ui:p.ui||{}}).eq('id',p.id);if(error)throw error}catch(e){fail(e)}}
+async function setUI(k,v){const p=me();p.ui=p.ui||{};p.ui[k]=v;if(k==='hc')delete p.ui.color;applyUI();pengaturan();await saveUI()}
+async function resetUI(){const p=me();if(p.ui){delete p.ui.hc;delete p.ui.color;delete p.ui.ac;delete p.ui.bg}applyUI();pengaturan();await saveUI()}
+const colorRow=(k,label,pre,cur)=>{const isPre=pre.some(x=>x[1]===cur),sw=(n,h,on)=>`<button title="${n}" aria-label="${n}" onclick="setUI('${k}','${h}')" style="background:${h};width:34px;height:34px;padding:0;border-radius:50%;border:3px solid ${on?'var(--t)':'#8885'}"></button>`;
+  return `<p style="margin:16px 0 6px"><b>${label}</b></p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pre.map(([n,h])=>sw(n,h,cur===h)).join('')}${isPre?'':`<button title="Warna pilihanmu" aria-label="Warna pilihanmu" onclick="openWheel('${k}','${cur}')" style="background:${cur};width:34px;height:34px;padding:0;border-radius:50%;border:3px solid var(--t)"></button>`}<button title="Pilih warna sendiri" aria-label="Pilih warna sendiri" onclick="openWheel('${k}','${cur}')" style="width:34px;height:34px;padding:0;border-radius:50%;border:3px solid #8885;background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red)"></button></div>`};
+const uiCard=p=>{const u=p.ui||{};return card(`<h3>🎨 Tampilan</h3>${colorRow('hc','Warna header dan menu bawah',COLORS,u.hc||u.color||'#12285a')}${colorRow('ac','Warna tombol dan tautan',COLORS,u.ac||'#2f6fed')}${colorRow('bg','Warna latar halaman',BGS,u.bg||'#ffffff')}<p class="muted" style="font-size:13px">Ketuk lingkaran pelangi untuk memilih warna sendiri dengan roda warna.</p><button class="s" onclick="resetUI()">Kembalikan semua warna awal</button>`)};
+const hsv2rgb=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return[f(5),f(3),f(1)].map(x=>Math.round(x*255))};
+const hsv2hex=(h,s,v)=>'#'+hsv2rgb(h,s,v).map(x=>x.toString(16).padStart(2,'0')).join('');
+function hex2hsv(x){const n=parseInt(x.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0,mx||1]}
+let W={h:0,s:0,v:1,k:''};
+function drawWheel(){
+  const c=$('cw'),x=c.getContext('2d'),R=130,img=x.createImageData(260,260);
+  for(let j=0;j<260;j++)for(let i=0;i<260;i++){
+    const dx=i-R,dy=j-R,d=Math.hypot(dx,dy),o=(j*260+i)*4;
+    if(d>R)continue;
+    const [r,g,b]=hsv2rgb((Math.atan2(dy,dx)*180/Math.PI+360)%360,d/R,W.v);
+    img.data[o]=r;img.data[o+1]=g;img.data[o+2]=b;img.data[o+3]=255;
+  }
+  x.putImageData(img,0,0);
+  const a=W.h*Math.PI/180,mx=R+Math.cos(a)*W.s*R,my=R+Math.sin(a)*W.s*R;
+  x.beginPath();x.arc(mx,my,10,0,7);x.lineWidth=3;x.strokeStyle='#fff';x.stroke();
+  x.beginPath();x.arc(mx,my,12,0,7);x.lineWidth=1.5;x.strokeStyle='#000';x.stroke();
+  const hx=hsv2hex(W.h,W.s,W.v);$('cp').style.background=hx;$('ch').textContent=hx.toUpperCase();
+}
+function openWheel(k,cur){
+  [W.h,W.s,W.v]=hex2hsv(cur);W.k=k;
+  $('md').innerHTML=`<div class="mback" onclick="closeP()"><div class="mbox" style="max-width:340px;text-align:center" onclick="event.stopPropagation()"><button class="mx" onclick="closeP()" aria-label="Tutup">\u2715</button><h3 style="margin:0 0 10px">Pilih warna</h3><canvas id="cw" width="260" height="260" style="touch-action:none;max-width:100%"></canvas><p style="margin:10px 0 2px"><small class="muted">Kecerahan</small></p><input type="range" id="cv" min="15" max="100" value="${Math.round(W.v*100)}" style="margin:0 0 10px"><div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px"><div id="cp" style="width:44px;height:44px;border-radius:50%;border:2px solid #8885"></div><b id="ch"></b></div><button onclick="wheelOk()">Terapkan</button> <button class="s" onclick="closeP()">Batal</button></div></div>`;
+  const c=$('cw');drawWheel();
+  const pick=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*260-130,y=(e.clientY-r.top)/r.height*260-130;W.h=(Math.atan2(y,x)*180/Math.PI+360)%360;W.s=Math.min(1,Math.hypot(x,y)/130);drawWheel()};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pick(e);c.onpointermove=pick};
+  c.onpointerup=()=>{c.onpointermove=null};
+  $('cv').oninput=e=>{W.v=e.target.value/100;drawWheel()};
+}
+function wheelOk(){const hx=hsv2hex(W.h,W.s,W.v);closeP();setUI(W.k,hx)}
+const ZS=[100,150,250,400,600];let zi=0;
+function closeZ(){$('zm').innerHTML=''}
+function zoomImg(src){zi=0;$('zm').innerHTML=`<div class="mback" style="z-index:70;background:#000d;padding:0;display:block" onclick="closeZ()"><div style="height:100%;display:flex;flex-direction:column" onclick="event.stopPropagation()"><div style="display:flex;justify-content:center;gap:8px;padding:10px"><button onclick="zz(-1)" aria-label="Perkecil">\u2212</button><button class="s" style="background:#fff" onclick="zz(0)">Reset</button><button onclick="zz(1)" aria-label="Perbesar">+</button><button class="d" onclick="closeZ()" aria-label="Tutup">\u2715</button></div><div style="flex:1;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom"><img id="zi" src="${src}" onclick="zz(9)" alt="Foto diperbesar" style="flex:none;max-width:100%;max-height:calc(100vh - 90px);margin:auto;object-fit:contain;cursor:zoom-in"></div></div></div>`}
+function zz(d){zi=d===0?0:d===9?(zi?0:2):Math.max(0,Math.min(ZS.length-1,zi+d));const im=$('zi'),s=im.style;
+  if(zi===0){s.width='';s.maxWidth='100%';s.maxHeight='calc(100vh - 90px)'}else{s.maxWidth='none';s.maxHeight='none';s.width=ZS[zi]+'%'}
+  s.cursor=zi?'zoom-out':'zoom-in'}
+function closeP(){$('md').innerHTML=''}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('zm').innerHTML)closeZ();else closeP()}});
+function showP(id,fs){
+  const p=S.p.find(x=>x.id===id),adm=me()&&isOsis(me());
+  const tp=new Set([...lbTop(LBF.k),...lbTop(LBF.a)].map(x=>x.p.id));
+  if(!p||!(adm||id===S.cur||tp.has(id)||fs))return;
+  const showRk=adm||id===S.cur||tp.has(id);
+  const s=stats(id),all=S.p.filter(x=>x.ok!==false),rk=f=>1+all.filter(x=>f(x.id)>f(id)).length;
+  const can=adm||id===S.cur||!p.hide,logs=S.l.filter(l=>l.pid===id&&l.full).sort((a,b)=>b.t-a.t).slice(0,30);
+  const box=(a,b)=>`<div class="card stat" style="margin:0"><b>${b}</b>${a}</div>`;
+  $('md').innerHTML=`<div class="mback" onclick="closeP()"><div class="mbox" onclick="event.stopPropagation()"><button class="mx" onclick="closeP()" aria-label="Tutup">✕</button>
+<div style="display:flex;gap:14px;align-items:center;padding-right:40px">${av(p)}<div><h3 style="margin:0">${esc(p.name)}</h3><small class="muted">Kelas ${esc(p.kelas)}${p.gender?' · '+(p.gender==='P'?'Perempuan':'Laki-laki'):''}</small></div></div>
+${p.bio?`<p style="font-style:italic;margin:10px 0 0">“${esc(p.bio)}”</p>`:''}
+<p>Tingkatan: <b>${badge(s.n)}</b></p>
+${showRk?`<div class="grid" style="margin-bottom:12px">${box('Ranking konsistensi',rk(LBF.k))}${box('Ranking bulan ini',rk(LBF.a))}</div>`:''}
+<h4 style="margin:6px 0">Catatan Belajar</h4>
+${can?(logs.map(l=>`<div style="border-top:1px solid var(--ln);padding:8px 0"><small>${l.d}</small> <span class="tag ${l.st}">${l.st}</span><br><b>${esc(l.subject)}</b>: ${esc(l.topic)}<br><small>${esc(l.note)}</small>${im(l)}</div>`).join('')||'<p class="muted">Belum ada catatan belajar.</p>'):'<p class="muted">🔒 Tidak bisa dilihat. Pemilik profil menyembunyikan catatan belajarnya.</p>'}
+</div></div>`;
+}
+let grp='k',gmenu=false,qS='';
+function srch(v){qS=v;osis();const i=$('qs');if(i){i.focus();i.setSelectionRange(v.length,v.length)}}
+const GRP=[['k','Kelas'],['g','Gender'],['kl','Kelas Laki-laki'],['kp','Kelas Perempuan']];
+function toggleMenu(){gmenu=!gmenu;osis()}
+function setGrp(m){grp=m;gmenu=false;osis()}
+function byKelas(){
+  const Q=qS.trim().toLowerCase(),M=p=>!Q||p.name.toLowerCase().includes(Q)||(p.kelas||'').toLowerCase().includes(Q),A=(a,b)=>a.name.localeCompare(b.name),all=S.p.filter(p=>!isOsis(p)&&M(p)),os=S.p.filter(p=>isOsis(p)&&M(p)).sort(A),out=[];
+  const add=(hd,m,bg)=>{if(m.length){out.push({hd:`${hd} · ${m.length} siswa`,bg});out.push(...m.sort(A))}};
+  if(grp==='g'){add('Laki-laki',all.filter(p=>p.gender==='L'),'#2f6fed33');add('Perempuan',all.filter(p=>p.gender==='P'),'#ff4fa033');add('Belum mengisi gender',all.filter(p=>p.gender!=='L'&&p.gender!=='P'),'#8884')}
+  else{const g=grp==='kl'?'L':grp==='kp'?'P':null,st=g?all.filter(p=>p.gender===g):all,bg=g==='L'?'#2f6fed33':g==='P'?'#ff4fa033':undefined,
+    ks=[...KELAS,...[...new Set(st.map(p=>p.kelas).filter(k=>!KELAS.includes(k)))].sort()];
+    ks.forEach(k=>add(`Kelas ${k}${g?(g==='L'?' (Laki-laki)':' (Perempuan)'):''}`,st.filter(p=>p.kelas===k),bg))}
+  if(os.length){out.push({hd:`Pengurus OSIS · ${os.length} akun`});out.push(...os)}
+  return out;
+}
+const timAv=(n,i)=>{const u=TIM_FOTO[n],m=u?`<img src="${esc(u)}" alt="${esc(n)}" onerror="this.remove()" onclick="zoomImg(this.src)" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in">`:'';
+  return `<div class="av bob" style="margin:0 auto 10px;width:96px;height:96px;font-size:38px;position:relative;overflow:hidden;animation-delay:${i*.5}s">${esc(n[0])}${m}</div>`};
+function tim(){
+  app.innerHTML=card(`<h2>Profil Pengembang</h2><p class="muted">Tim di balik StudyTrack</p>`)+
+  card(`<h3>Sekbid 3: Pendidikan dan Prestasi</h3><p>StudyTrack lahir dari semangat Sekbid 3 OSIS SMAN 1 Kutawaringin untuk mengajak teman-teman membangun kebiasaan belajar mandiri. Setiap catatan kecil yang kamu isi hari ini adalah satu langkah menuju kebiasaan besar.</p>`)+
+  `<div class="grid">${OSIS_OK.map((n,i)=>`<div class="card feat">${timAv(n,i)}<b>${esc(n)}</b><p class="muted" style="margin:6px 0 0;font-size:14px">${n===OSIS_OK[0]?'Ketua':'Anggota'} Sekbid 3 · Pendidikan dan Prestasi</p></div>`).join('')}</div>`+
+  card(`<p><i>“Track Your Learning, Celebrate Your Progress.”</i></p>`);
+}
+async function delMe(){const p=me();if(!p||!confirm('Hapus akunmu beserta seluruh catatan belajar? Tindakan ini tidak bisa dibatalkan.'))return;
+  try{const paths=S.l.filter(l=>l.pid===p.id&&l.full).map(l=>imgPath(l.img)).concat([imgPath(p.pp)]).filter(Boolean);
+    if(paths.length)await sb.storage.from(BUCKET).remove(paths).catch(()=>{});
+    const{error}=await sb.rpc('delete_me');if(error)throw error;
+    localStorage.removeItem('st_dev');try{await sb.auth.signOut({scope:'local'})}catch(x){}
+    S.cur=null;await refresh(true);location.hash='#/';route()}catch(e){fail(e)}}
+const KELAS=['X-1','X-2','X-3','X-4','X-5','XI-IPA','XI-IPS'];
+const av=(p,c='')=>ppSrc(p)?`<img class="av ${c}" src="${ppSrc(p)}" alt="Foto profil" onclick="zoomImg(this.src)" style="cursor:zoom-in">`:`<div class="av ${c}">${esc((p.name||'?')[0])}</div>`;
+const ppSrc=p=>p.pp&&p.pp!=='idb'?p.pp:'';
+async function shrinkTo(file,max=51200){
+  const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  let w=900,best=null;
+  for(let round=0;round<4;round++){
+    const k=Math.min(1,w/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    for(let q=.8;q>=.38;q-=.1){const d=c.toDataURL('image/jpeg',q);best=d;if(d.length*.75<=max)return d}
+    w=Math.round(w*.8);
+  }
+  return best;
+}
+const ppOf=f=>f&&f.size?shrink(f,480).catch(()=>null):Promise.resolve(null);
+const pwField=(n,ac,min)=>`<div class="pw"><input type="password" name="${n}" placeholder="Password" required minlength="${min}" autocomplete="${ac}"><button type="button" class="eye" onclick="tpw(this)" aria-label="Lihat password">👁️</button></div>`;
+function tpw(b){const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁️':'🙈'}
+function prevPP(i){if(i.files[0])ppOf(i.files[0]).then(u=>{if(!u)return;$('pv').outerHTML=`<img id="pv" class="av" style="margin:0 auto 8px" src="${u}" alt="Foto profil">`}).catch(()=>{})}
+function editProfil(){
+  const p=me();
+  app.innerHTML=card(`<h2>Edit Profil</h2><form id="ef"><div style="text-align:center"><div id="pv" style="display:inline-block">${av(p)}</div><br><label class="btn s" style="cursor:pointer;margin-top:8px">📷 Ganti foto profil<input type="file" name="pp" accept="image/png,image/jpeg,image/webp" hidden onchange="prevPP(this)"></label></div><br>
+<label>Nama (tidak dapat diubah)<input value="${esc(p.name)}" disabled></label>
+<label>Kelas<select name="kelas" required>${KELAS.map(k=>`<option${k===p.kelas?' selected':''}>${k}</option>`).join('')}</select></label>
+<label>Jenis kelamin<select name="gender" required><option value="">Pilih</option><option value="L"${p.gender==='L'?' selected':''}>Laki-laki</option><option value="P"${p.gender==='P'?' selected':''}>Perempuan</option></select></label>
+<label>Bio (maks. 150 karakter)<textarea name="bio" rows="3" maxlength="150" placeholder="Ceritakan sedikit tentang dirimu...">${esc(p.bio||'')}</textarea></label>
+<label>Password baru (kosongkan jika tidak diganti)<div class="pw"><input type="password" name="pw" minlength="6" autocomplete="new-password" placeholder="Password baru"><button type="button" class="eye" onclick="tpw(this)" aria-label="Lihat password">👁️</button></div></label>
+<br>
+<button>Simpan</button> <button type="button" class="s" onclick="profil()">Batal</button><p id="em" style="color:var(--no)"></p></form>`);
+  $('ef').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector('button:not([type])'),em=$('em');em.textContent='';btn.disabled=true;
+    try{const u=await ppOf(f.get('pp'),1),old=p.pp,upd={kelas:f.get('kelas'),gender:f.get('gender'),bio:(f.get('bio')||'').trim().slice(0,150)};
+      if(u)upd.pp=await upImg(u,p.id,'pp');
+      const{error}=await sb.from('profiles').update(upd).eq('id',p.id);if(error)throw error;
+      if(u&&old)rmImg(old);
+      if(f.get('pw')){const{error:e2}=await sb.auth.updateUser({password:f.get('pw')});if(e2)throw e2}
+      await refresh(true);profil()
+    }catch(x){em.textContent=x.message||String(x);btn.disabled=false}};
+}
+function shrink(file,max=800){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(file)})}
+const im=l=>(l.img?`<br><img src="${l.img}" alt="Foto bukti" loading="lazy" onclick="zoomImg(this.src)" style="max-width:100%;max-height:220px;border-radius:8px;margin-top:6px;cursor:zoom-in">`:'');
+function loginCard(osisOnly){
+  const o=S.p.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  return o.length?`<form id="lf"><select name="id">${o.map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.kelas)})${isOsis(p)?' · OSIS':''}</option>`).join('')}</select>${pwField('pw','current-password',1)}<button>Masuk</button><p id="lm" style="color:var(--no)"></p></form>`:'<p class="muted">Belum ada akun yang terdaftar.</p>';
+}
+function bindLogin(osisOnly){
+  const fm=$('lf');if(!fm)return;
+  fm.onsubmit=async e=>{e.preventDefault();const d=new FormData(fm),lm=$('lm'),btn=fm.querySelector('button:not([type])');lm.textContent='';btn.disabled=true;
+    try{await refresh(true);const p=S.p.find(x=>x.id===d.get('id'));if(!p)return lm.textContent='Akun tidak ditemukan.';
+      const{error}=await sb.auth.signInWithPassword({email:await emailOf(p.name),password:d.get('pw')});
+      if(error)return lm.textContent=/invalid/i.test(error.message)?'Password salah.':error.message;
+      if(p.ok===false){await sb.auth.signOut();return lm.textContent='Akun belum disetujui OSIS. Coba lagi nanti.'}
+      S.cur=p.id;await refresh(true);location.hash=osisOnly&&isOsis(p)?'#osis':'#dash';route()
+    }catch(x){lm.textContent=x.message||String(x)}finally{btn.disabled=false}};
+}
+function profHTML(p){
+  const s=stats(p.id),logs=S.l.filter(x=>x.pid===p.id&&x.full).sort((a,b)=>b.t-a.t),stu=S.p.filter(x=>x.ok!==false);
+  const rk=f=>{const v=f(p.id);return 1+stu.filter(x=>f(x.id)>v).length};
+  return card(`<div style="display:flex;gap:14px;align-items:center">${av(p)}<h2 style="margin:0">${esc(p.name)}</h2></div>${p.bio?`<p style="margin:10px 0 0;font-style:italic">“${esc(p.bio)}”</p>`:''}<p>${isOsis(p)?'Pengurus OSIS':'Siswa'} · Kelas ${esc(p.kelas)}${p.gender?' · '+(p.gender==='P'?'Perempuan':'Laki-laki'):''}<br><small>Akun dibuat: ${p.created?new Date(p.created).toLocaleString('id-ID'):'-'}</small></p><p>Tingkatan: <b>${badge(s.n)}</b></p>`)+
+  `<div class="grid">${[['Ranking konsistensi',rk(id=>stats(id,1).cur)],['Ranking bulan ini',rk(monthDays)],['Hari tervalidasi',s.n],['Streak / rekor',s.cur+' / '+s.longest]].map(([a,b])=>`<div class="card stat"><b>${b}</b>${a}</div>`).join('')}</div>`+
+  card(`<h3>Riwayat Belajar</h3>${logs.map(l=>`<div style="border-top:1px solid var(--ln);padding:8px 0"><small>${l.d}</small> <span class="tag ${l.st}">${l.st}</span>${delBtn(l)}<br><b>${esc(l.subject)}</b>: ${esc(l.topic)}<br><small>${esc(l.note)}</small>${im(l)}${l.reason?`<br><small>Alasan: ${esc(l.reason)}</small>`:''}</div>`).join('')||'<p class="muted">Belum ada catatan belajar.</p>'}`);
+}
+function profil(){app.innerHTML=profHTML(me())+card(`<button onclick="editProfil()">Edit Profil</button> <button class="s" onclick="location.hash='#pengaturan'">⚙️ Pengaturan Akun</button> <button class="s" onclick="logout()">Keluar</button>`)}
+function viewP(id){app.innerHTML=`<button class="s" onclick="osis()">← Kembali</button><br><br>`+profHTML(S.p.find(p=>p.id===id))}
+async function appr(id){try{const{error}=await sb.rpc('approve_user',{uid:id});if(error)throw error;await refresh(true);osis()}catch(e){fail(e)}}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('studytrack:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function gate(){
+  app.innerHTML=card(`<h2>Area OSIS</h2><p class="muted">Area ini khusus pengurus OSIS Sekbid Pendidikan dan Prestasi yang terdaftar. Akun lain tidak dapat membuka area ini. Masuk dengan akunmu.</p>${loginCard(false)}`);
+  bindLogin(true);
+}
+function osis(){
+  if(!me()||!isOsis(me()))return gate();
+  panel();
+}
+function panel(){
+  const pa=S.p.filter(p=>p.ok===false);
+  const pend=S.l.filter(x=>x.st==='pending').length,names=Object.fromEntries(S.p.map(p=>[p.id,p]));
+  const tc=t=>S.p.filter(p=>tier(stats(p.id).n)===t).length;
+  const logs=S.l.filter(x=>!fst||x.st===fst).sort((a,b)=>b.t-a.t);
+  app.innerHTML=card(`<h2>Dashboard OSIS</h2><div class="grid">${[['Siswa',S.p.filter(p=>!isOsis(p)).length],['Total catatan belajar',S.l.length],['Menunggu validasi',pend],['Bronze',tc('Bronze Learner')],['Silver',tc('Silver Learner')],['Gold',tc('Gold Learner')]].map(([a,b])=>`<div class="stat"><b>${b}</b>${a}</div>`).join('')}</div>`)+
+  card(`<h3>Persetujuan Akun (${pa.length})</h3>${pa.map(p=>`<div style="border-top:1px solid var(--ln);padding:10px 0"><b>${esc(p.name)}</b> · ${esc(p.kelas)} · <span class="tag pending">${p.role==='osis'?'OSIS':'Siswa'}</span><br><small>Daftar: ${new Date(p.created).toLocaleString('id-ID')}</small>${p.card?`<br><img src="${p.card}" alt="Kartu OSIS" style="max-width:100%;max-height:220px;border-radius:8px;margin:6px 0">`:''}<br><button class="g" onclick="appr('${p.id}')">Setujui</button> <button class="d" onclick="delP('${p.id}')">Tolak</button></div>`).join('')||'<p class="muted">Tidak ada akun yang menunggu.</p>'}`)+
+  card(`<h3>Validation Center</h3><select id="fs" onchange="fst=this.value;osis()">${[['pending','Pending'],['verified','Verified'],['rejected','Rejected'],['','Semua']].map(([v,l])=>`<option value="${v}"${v===fst?' selected':''}>${l}</option>`).join('')}</select>`)+
+  (logs.map(l=>{const p=names[l.pid]||{name:'?',kelas:'?'};return card(`<b>${esc(p.name)}</b> · ${esc(p.kelas)} · ${l.d} <span class="tag ${l.st}">${l.st}</span>${l.appeal?' <small>(minta tinjau ulang)</small>':''}<p><b>${esc(l.subject)}</b>: ${esc(l.topic)}<br>${esc(l.note)}</p>${im(l)}${l.reason?`<small>Alasan: ${esc(l.reason)}</small><br>`:''}<button class="g" onclick="setLog(${l.t},'verified')">Verifikasi</button> <button class="d" onclick="setLog(${l.t},'rejected')">Tolak</button> <button class="s" onclick="delLog(${l.t})">Hapus</button>`)}).join('')||'<p class="muted">Tidak ada catatan belajar.</p>')+
+  card(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Siswa</h3><button class="s" onclick="toggleMenu()">Kelompok: ${GRP.find(x=>x[0]===grp)[1]} ▾</button></div>${gmenu?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">${GRP.map(([k,n])=>`<button class="${k===grp?'':'s'}" onclick="setGrp('${k}')">${n}</button>`).join('')}</div>`:''}<input id="qs" type="search" placeholder="🔍 Cari nama atau kelas siswa..." value="${esc(qS)}" oninput="srch(this.value)" style="margin-top:10px"><div class="wrap"><table><tr><th>Nama<th>Kelas<th>Tingkatan<th>Hari<th>Streak<th>Rekor<th></tr>${byKelas().map(p=>{if(p.hd)return`<tr><td colspan="7" style="background:${p.bg||'#ffc10733'};font-weight:700">${esc(p.hd)}</tr>`;const s=stats(p.id);return`<tr style="background:${p.gender==='P'?'#ff4fa022':p.gender==='L'?'#2f6fed22':'transparent'}"><td>${esc(p.name)}${p.gender?` <small>${p.gender==='P'?'♀':'♂'}</small>`:''}<td>${esc(p.kelas)}<td>${badge(s.n)}<td>${s.n}<td>${s.cur}<td>${s.longest}<td><button class="s" onclick="viewP('${p.id}')">Profil</button> ${isOsis(p)?'':`<button class="s" onclick="delP('${p.id}')">Hapus</button>`}</tr>`}).join('')||'<tr><td colspan="7" class="muted">'+(qS?'Tidak ada siswa yang cocok.':'Belum ada siswa.')+'</tr>'}</table></div>`)+
+  `<button class="s" onclick="location.hash='#dash'">Ke dashboard siswa</button>`;
+}
+async function delP(id){if(!confirm('Hapus siswa beserta seluruh catatan belajarnya?'))return;try{const p=S.p.find(x=>x.id===id),paths=S.l.filter(l=>l.pid===id&&l.full).map(l=>imgPath(l.img)).concat([imgPath(p&&p.pp)]).filter(Boolean);
+  const{error}=await sb.rpc('delete_user',{uid:id});if(error)throw error;
+  if(paths.length)sb.storage.from(BUCKET).remove(paths).catch(()=>{});
+  await refresh(true);osis()}catch(e){fail(e)}}
+async function setLog(t,st){
+  let reason=null;
+  if(st==='rejected'){const r=prompt('Alasan penolakan (wajib):');if(!r||!r.trim())return;reason=r.trim()}
+  try{const{error}=await sb.from('logs').update({st,reason,appeal:false}).eq('id',t);if(error)throw error;await refresh(true);osis()}catch(e){fail(e)}
+}
+(async()=>{
+  app.innerHTML=card('<p class="muted">Memuat data…</p>');
+  try{const{data}=await sb.auth.getSession();S.cur=data.session?data.session.user.id:null;await refresh(true);
+    if(S.cur&&!me()){await sb.auth.signOut();S.cur=null;await refresh(true)}
+  }catch(e){app.innerHTML=card('<h2>Gagal terhubung ke Supabase</h2><p class="muted">'+esc(e.message||e)+'</p><button onclick="location.reload()">Coba lagi</button>');return}
+  route();
+})();
+</script></body></html>
